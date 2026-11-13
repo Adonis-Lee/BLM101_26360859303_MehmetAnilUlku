@@ -1,7 +1,4 @@
 __pycache__/
-*.pyc
 .venv/
-venv/
-.DS_Store
-.vscode/
 .idea/
+.DS_Store
