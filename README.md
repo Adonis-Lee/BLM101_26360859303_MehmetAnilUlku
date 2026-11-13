@@ -50,7 +50,7 @@ Program kullanıcıdan komutları alıyor, sonra CPU ile tüm işlemleri yapıyo
 
 main.py: Kullanıcı ile iletişime geçtiğimiz kısım. Komutları kullanıcıdan burada alıyoruz. read_program fonksiyonunu main'de yazmamızın nedeni kullanıcıdan değer alıyoruz ve bu işi CPU yapamaz.
 
-cpu.py: İşlemler arka planda burada yapılıyor, kullanıcı bunu görmüyor. Her adımdan sonra PC ve ACC değerlerini ekrana yazan da bu dosya.
+cpu.py: Asıl işlemler (fetch, decode, execute) burada yapılıyor. Kullanıcı bu işlemlerin nasıl yapıldığını görmüyor, sadece her adımdan sonra ekrana yazılan PC ve ACC değerlerini görüyor.
 
 ### Fonksiyonlar
 
