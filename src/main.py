@@ -1,4 +1,3 @@
-
 #  Bu fonksiyon kullanıcıdan "HALT" girilene kadar sonsuz kere komut ister.
 # "HALT" komutu sonsuz döngüyü sonlandırır.
 # Kullanıcının girdiği komutları önce büyük harfe çevirir ve memory adlı listeye ekler.
