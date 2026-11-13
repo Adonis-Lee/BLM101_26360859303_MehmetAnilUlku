@@ -27,7 +27,7 @@ def execute(opcode, operand, acc):
     elif (opcode == "ADD"):        # Eğer opcode "ADD" ise aşağıdaki işlemleri yaparız.
         acc += operand             # ACC değeri operand değeri ile toplanır.
 
-    elif (opcode == "SUB"):        # Eğer opcode "Sub" ise aşağıdaki işlemleri yaparız.
+    elif (opcode == "SUB"):        # Eğer opcode "SUB" ise aşağıdaki işlemleri yaparız.
         acc -= operand             # ACC değerinden operand değeri çıkartılır.
 
     elif (opcode == "MUL"):        # Eğer opcode "MUL" ise aşağıdaki işlemleri yaparız.
@@ -47,7 +47,7 @@ def execute(opcode, operand, acc):
 # En son durum raporu olarak ekrana PC ve ACC değerleri yazılıyor.
 # NOT!!: PC değeri verilen dökümanda farklı gözükse de bu projede ders slaytlarındaki mantığı kullandım
 # Yani dökümandaki pc değeri az önceki çalışan komutun adresini gösteriyor.
-# Benim kodumda ise sıradaki komutun adresi gösteriyor.
+# Benim kodumda ise sıradaki komutun adresini gösteriyor.
 def run(memory):
     pc = 0
     acc = 0
@@ -69,3 +69,38 @@ def run(memory):
 
         # --- REPORT --- #
         print(f"PC: {pc} | ACC: {acc}")
+
+
+valid_Opcodes = ["LOAD", "ADD", "SUB", "MUL", "HALT"]
+
+# Bu fonksiyon girilen komutun geçerli olup olmadığını kontrol eder.
+# Kurallardan biri sağlanmazsa hata sebebi ekrana yazdırılır ve False döndürür.
+# Hepsi sağlanırsa True döndürür.
+# Bu fonksiyon sayesinde hatalı komutlar hiç belleğe girmez, kullanıcıya hatası hemen bildirilir.
+def is_Valid(instruction):
+    parts = instruction.split() # Komutları split() ile parçalara ayırıp aşağıdaki kuralları kontrol eder.
+
+    if (len(parts) == 0):       # Komut boş olmamalı
+        print("Your instruction is empty!!!")
+        return False
+
+    if (parts[0] not in valid_Opcodes):  # İlk parça (opcode) tanımlanan listenin içinde olmalı.
+        print(f"Invalid opcode: {parts[0]}")
+        return False
+
+    if (parts[0] == "HALT" and len(parts) != 1):   # "HALT" komutu operand içeremez. Yani tek parça olmalı
+        print(f"Invalid instruction: {instruction}")
+        return False
+
+    if (parts[0] != "HALT" and len(parts) != 2):    # Diğer komutlar tam 1 tane operand almalı yani toplam 2 parça olmalı
+        print(f"Invalid instruction: {instruction}")
+        return False
+
+    if(parts[0] != "HALT"):    # Operand bir sayı olmalı. Hata yakalanırsa sayı olmadığını buluruz.
+        try:
+            int(parts[1])
+        except ValueError:
+            print(f"Invalid instruction: {instruction}")
+            return False
+
+    return True

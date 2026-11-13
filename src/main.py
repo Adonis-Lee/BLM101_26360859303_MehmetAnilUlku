@@ -1,5 +1,8 @@
-#  Bu fonksiyon kullanıcıdan "HALT" girilene kadar sonsuz kere komut ister.
+from cpu import run, is_Valid
+
+# Bu fonksiyon kullanıcıdan "HALT" girilene kadar sonsuz kere komut ister.
 # "HALT" komutu sonsuz döngüyü sonlandırır.
+# is_Valid() fonksiyonu ile kullanıcının girdiği değerleri kontrol eder.
 # Kullanıcının girdiği komutları önce büyük harfe çevirir ve memory adlı listeye ekler.
 # En sonda da tüm işlemleri yapınca while döngüsünden çıkıp return olarak memory listesini elde ediyoruz.
 def read_program():
@@ -7,7 +10,12 @@ def read_program():
     while True:
         userData = input("Enter your command: ")
         userData = userData.strip().upper()
+        if not (is_Valid(userData)):
+            print("Please try again!!!")
+            continue
+
         memory.append(userData)
+
         if userData == "HALT":
             break
 
@@ -15,4 +23,4 @@ def read_program():
 
 
 program = read_program()
-print(program)
+run(program)
