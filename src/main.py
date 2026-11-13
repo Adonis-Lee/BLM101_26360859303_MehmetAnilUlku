@@ -3,8 +3,9 @@ from cpu import run, is_Valid
 # Bu fonksiyon kullanıcıdan "HALT" girilene kadar sonsuz kere komut ister.
 # "HALT" komutu sonsuz döngüyü sonlandırır.
 # is_Valid() fonksiyonu ile kullanıcının girdiği değerleri kontrol eder.
-# Kullanıcının girdiği komutları önce büyük harfe çevirir ve memory adlı listeye ekler.
+# Kullanıcının girdiği komutları önce büyük harfe çevirir ve geçerliyse memory adlı listeye ekler.
 # En sonda da tüm işlemleri yapınca while döngüsünden çıkıp return olarak memory listesini elde ediyoruz.
+# Bu fonksiyonu mainde yazmamızın nedeni kullanıcıdan değer alıyoruz ve bu işi CPU yapamaz.
 def read_program():
     memory = []
     while True:

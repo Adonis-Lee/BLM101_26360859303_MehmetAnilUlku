@@ -8,7 +8,7 @@ def decode(instruction):
     opcode = parts[0]              # İlk parçasını opcode değişkenine atar.
 
     if (len(parts) == 2):          # Eğer uzunluk 2 ise aşağıdaki işlemi yapar.
-        operand = int(parts[1])    # İkinci parçayı operand değişkenine atar
+        operand = int(parts[1])    # İkinci parçayı int türüne çevirir ve operand değişkenine atar
     else:
         operand = None             # Eğer uzunluk 2den farklıysa o zaman operand herhangi bi değer almaz.
 
@@ -71,7 +71,7 @@ def run(memory):
         print(f"PC: {pc} | ACC: {acc}")
 
 
-valid_Opcodes = ["LOAD", "ADD", "SUB", "MUL", "HALT"]
+valid_Opcodes = ["LOAD", "ADD", "SUB", "MUL", "HALT"] # CPU nun tanıdığı komutlar.
 
 # Bu fonksiyon girilen komutun geçerli olup olmadığını kontrol eder.
 # Kurallardan biri sağlanmazsa hata sebebi ekrana yazdırılır ve False döndürür.
@@ -96,7 +96,7 @@ def is_Valid(instruction):
         print(f"Invalid instruction: {instruction}")
         return False
 
-    if(parts[0] != "HALT"):    # Operand bir sayı olmalı. Hata yakalanırsa sayı olmadığını buluruz.
+    if (parts[0] != "HALT"):    # Operand bir sayı olmalı. Hata yakalanırsa sayı olmadığını buluruz.
         try:
             int(parts[1])
         except ValueError:
