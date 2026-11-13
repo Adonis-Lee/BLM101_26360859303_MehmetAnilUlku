@@ -5,7 +5,7 @@ from cpu import run, is_Valid
 # is_Valid() fonksiyonu ile kullanıcının girdiği değerleri kontrol eder.
 # Kullanıcının girdiği komutları önce büyük harfe çevirir ve geçerliyse memory adlı listeye ekler.
 # En sonda da tüm işlemleri yapınca while döngüsünden çıkıp return olarak memory listesini elde ediyoruz.
-# Bu fonksiyonu mainde yazmamızın nedeni kullanıcıdan değer alıyoruz ve bu işi CPU yapamaz.
+# Bu fonksiyonu mainde yazmamızın nedeni kullanıcıdan değer alıyoruz ve bu işi CPU yapamaz.ha
 def read_program():
     memory = []
     while True:
